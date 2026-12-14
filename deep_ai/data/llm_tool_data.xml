@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Ces outils écrivent dans la base : confirmation imposée par deep_ai. -->
+    <record id="llm_tool.llm_tool_odoo_record_creator" model="llm.tool">
+        <field name="requires_user_consent" eval="True" />
+    </record>
+    <record id="llm_tool.llm_tool_odoo_record_updater" model="llm.tool">
+        <field name="requires_user_consent" eval="True" />
+    </record>
+    <record id="llm_tool.llm_tool_odoo_record_unlinker" model="llm.tool">
+        <field name="requires_user_consent" eval="True" />
+    </record>
+    <record id="llm_tool.llm_tool_odoo_model_method_executor" model="llm.tool">
+        <field name="requires_user_consent" eval="True" />
+    </record>
+</odoo>

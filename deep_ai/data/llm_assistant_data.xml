@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="assistant_general" model="llm.assistant">
+        <field name="name">Assistant DeepOS</field>
+        <field name="code">deepos_general</field>
+        <field name="prompt_id" ref="prompt_general" />
+        <field name="provider_id" ref="llm_provider_deepos" />
+        <field name="model_id" ref="llm_model_deepos_default" />
+        <field name="is_default" eval="True" />
+        <field name="tool_calls_max">8</field>
+        <field
+      name="tool_ids"
+      eval="[(6, 0, [
+            ref('llm_tool.llm_tool_odoo_model_inspector'),
+            ref('llm_tool.llm_tool_odoo_record_retriever'),
+            ref('llm_tool.llm_tool_odoo_record_creator'),
+            ref('llm_tool.llm_tool_odoo_record_updater'),
+        ])]"
+    />
+    </record>
+
+    <record id="assistant_sales" model="llm.assistant">
+        <field name="name">Assistant commercial</field>
+        <field name="code">deepos_sales</field>
+        <field name="prompt_id" ref="prompt_sales" />
+        <field name="provider_id" ref="llm_provider_deepos" />
+        <field name="model_id" ref="llm_model_deepos_default" />
+        <field name="tool_calls_max">8</field>
+        <field
+      name="tool_ids"
+      eval="[(6, 0, [
+            ref('llm_tool.llm_tool_odoo_model_inspector'),
+            ref('llm_tool.llm_tool_odoo_record_retriever'),
+            ref('llm_tool.llm_tool_odoo_record_creator'),
+            ref('llm_tool.llm_tool_odoo_record_updater'),
+        ])]"
+    />
+    </record>
+
+    <record id="assistant_accounting" model="llm.assistant">
+        <field name="name">Assistant comptable</field>
+        <field name="code">deepos_accounting</field>
+        <field name="prompt_id" ref="prompt_accounting" />
+        <field name="provider_id" ref="llm_provider_deepos" />
+        <field name="model_id" ref="llm_model_deepos_default" />
+        <field name="tool_calls_max">8</field>
+        <field
+      name="tool_ids"
+      eval="[(6, 0, [
+            ref('llm_tool.llm_tool_odoo_model_inspector'),
+            ref('llm_tool.llm_tool_odoo_record_retriever'),
+        ])]"
+    />
+    </record>
+</odoo>

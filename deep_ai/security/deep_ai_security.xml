@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_deep_ai_write" model="res.groups">
+        <field name="name">IA : actions d'écriture (avec confirmation)</field>
+        <field name="category_id" ref="llm.module_category_llm" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+        <field
+      name="comment"
+    >Autorise l'assistant IA à créer ou modifier des enregistrements pour cet utilisateur, après sa confirmation explicite dans le chat. Les droits Odoo de l'utilisateur s'appliquent toujours.</field>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_deep_ai_write'))]" />
+    </record>
+</odoo>
