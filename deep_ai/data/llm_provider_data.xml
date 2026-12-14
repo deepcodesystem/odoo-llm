@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Fournisseur unique de l'instance. Le client y met SA clé (BYOK). -->
+    <record id="llm_provider_deepos" model="llm.provider">
+        <field name="name">DeepOS IA</field>
+        <field name="service">openai</field>
+    </record>
+    <record id="llm_model_deepos_default" model="llm.model">
+        <field name="name">gpt-4o-mini</field>
+        <field name="provider_id" ref="llm_provider_deepos" />
+        <field name="model_use">chat</field>
+        <field name="default" eval="True" />
+    </record>
+</odoo>
